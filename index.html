@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.I.S DATA HUB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f6fb;
+  color: #17233b;
+}
+
+header {
+  background: #063b82;
+  color: white;
+  padding: 25px 18px;
+}
+
+header h2 {
+  font-size: 25px;
+}
+
+header p {
+  margin-top: 8px;
+  color: #dceaff;
+}
+
+.wallet {
+  background: white;
+  margin: 20px;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0001;
+}
+
+.wallet p {
+  color: #68758a;
+}
+
+.wallet h1 {
+  margin: 12px 0;
+  color: #063b82;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #0878e8;
+  color: white;
+  font-weight: bold;
+}
+
+.section {
+  padding: 10px 20px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.service {
+  background: white;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px #0001;
+  cursor: pointer;
+}
+
+.service span {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.service strong {
+  font-size: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #68758a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>A. I. S DATA HUB</h2>
+  <p>Fast, Reliable and Affordable VTU Services</p>
+</header>
+
+<div class="wallet">
+  <p>My Wallet Balance</p>
+  <h1>₦0.00</h1>
+  <button onclick="alert('Wallet funding will be activated soon!')">
+    Fund Wallet
+  </button>
+</div>
+
+<div class="section">
+  <h3>Our Services</h3>
+
+  <div class="services">
+
+    <div class="service" onclick="buy('Airtime')">
+      <span>📱</span>
+      <strong>Buy Airtime</strong>
+    </div>
+
+    <div class="service" onclick="buy('Data Bundle')">
+      <span>🌐</span>
+      <strong>Buy Data</strong>
+    </div>
+
+    <div class="service" onclick="buy('Electricity')">
+      <span>💡</span>
+      <strong>Electricity</strong>
+    </div>
+
+    <div class="service" onclick="buy('Cable TV')">
+      <span>📺</span>
+      <strong>Cable TV</strong>
+    </div>
+
+    <div class="service" onclick="buy('Education')">
+      <span>🎓</span>
+      <strong>Education</strong>
+    </div>
+
+    <div class="service" onclick="buy('Exam PIN')">
+      <span>📝</span>
+      <strong>Exam PIN</strong>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 A. I. S DATA HUB</p>
+  <p>All Rights Reserved</p>
+</footer>
+
+<script>
+function buy(service) {
+  alert(service + ' service selected. Coming soon!');
+}
+</script>
+
+</body>
+</html>
