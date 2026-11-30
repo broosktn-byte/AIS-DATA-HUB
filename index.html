@@ -3,339 +3,759 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A.I.S DATA HUB</title>
+<title>A.I.S DATA HUB | Smart Digital Services</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#071b35;
-  color:white;
-  text-align:center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header{
-  padding:25px 10px;
-  background:#061226;
-  border-bottom:2px solid #00c897;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071629;
+  color: white;
 }
-h1{color:#00d5a0}
-.card{
-  background:white;
-  color:#17243a;
-  width:90%;
-  max-width:420px;
-  margin:30px auto;
-  padding:25px;
-  border-radius:14px;
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  background: #0b2038;
+  border-bottom: 1px solid #183651;
 }
-input{
-  width:100%;
-  padding:13px;
-  margin:8px 0;
-  border:1px solid #ccc;
-  border-radius:7px;
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: #00d4ff;
 }
-button{
-  width:100%;
-  padding:13px;
-  margin-top:10px;
-  border:0;
-  border-radius:7px;
-  background:#009d75;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
+
+.logo span {
+  color: white;
 }
-button.secondary{background:#12365b}
-#message{color:#d00000;overflow-wrap:anywhere}
-#dashboard{display:none}
-small{color:#555}
+
+nav {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: bold;
+}
+
+.login-nav {
+  background: transparent;
+  color: white;
+  border: 1px solid #00d4ff;
+}
+
+.register-nav,
+.primary {
+  background: #00bde8;
+  color: #061629;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 90px 7%;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 35%, #07557b 0%, transparent 35%),
+    linear-gradient(130deg, #071629, #102d4c);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 7vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #00d4ff;
+}
+
+.hero p {
+  color: #b9cce0;
+  line-height: 1.8;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section {
+  padding: 55px 7%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a9bfd4;
+  margin-bottom: 30px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+}
+
+.service {
+  background: #102943;
+  border: 1px solid #21415e;
+  border-radius: 13px;
+  padding: 25px 10px;
+}
+
+.service .emoji {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.service h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.service p {
+  font-size: 12px;
+  color: #9db4ca;
+}
+
+.auth-section {
+  padding: 45px 15px;
+  background: #091d32;
+}
+
+.auth-box {
+  max-width: 430px;
+  margin: auto;
+  background: #102943;
+  padding: 28px;
+  border-radius: 15px;
+  border: 1px solid #24506e;
+}
+
+.auth-box h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.auth-box > p {
+  text-align: center;
+  color: #a9bfd4;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #34536e;
+  border-radius: 8px;
+  background: #071629;
+  color: white;
+  font-size: 15px;
+}
+
+.auth-box button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 20px;
+  color: #a9bfd4;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #00d4ff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#authArea,
+#dashboard {
+  display: none;
+}
+
+#message {
+  text-align: center;
+  color: #00d4ff;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.dashboard {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #104b70, #102943);
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.dashboard-card {
+  background: #102943;
+  border: 1px solid #25425e;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.dashboard-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 13px;
+}
+
+.dashboard-services .service {
+  text-align: center;
+}
+
+.disabled-service {
+  opacity: .7;
+}
+
+.logout {
+  background: #d94343;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  background: #061321;
+  color: #8fa9c1;
+  padding: 25px;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width: 500px) {
+  header {
+    padding: 16px 4%;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  nav {
+    gap: 6px;
+  }
+
+  nav button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>A.I.S DATA HUB</h1>
-<p>Fast, Reliable and Affordable Data Services</p>
+  <div class="logo">A.I.S <span>DATA HUB</span></div>
+
+  <nav>
+    <button class="login-nav" onclick="showAuth('login')">
+      Login
+    </button>
+
+    <button class="register-nav" onclick="showAuth('register')">
+      Register
+    </button>
+  </nav>
 </header>
 
-<div class="card" id="authBox">
-<h2>Customer Registration</h2>
+<main id="home">
 
-<input id="name" placeholder="Full Name">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password (minimum 6 characters)">
+<section class="hero">
+  <div class="hero-content">
 
-<button id="registerBtn">Create Account</button>
-<button id="loginBtn" class="secondary">Login with Email</button>
+    <h1>
+      Welcome to <span>A.I.S DATA HUB</span>
+    </h1>
 
-<hr>
-<h3>Phone Number Login</h3>
-<input id="phone" type="tel" placeholder="+2348012345678">
-<div id="recaptcha-container"></div>
-<button id="sendCodeBtn">Send OTP Code</button>
+    <p>
+      Your trusted destination for convenient digital services.
+      Register today and get ready to enjoy a smarter way
+      to manage your airtime and data services.
+    </p>
 
-<input id="otp" placeholder="Enter SMS verification code">
-<button id="verifyBtn">Verify OTP and Login</button>
+    <div class="hero-actions">
+      <button class="primary"
+        onclick="showAuth('register')">
+        Create Your Account
+      </button>
 
-<p id="message"></p>
-</div>
+      <button class="login-nav"
+        onclick="showAuth('login')">
+        Already a Member? Login
+      </button>
+    </div>
 
-<div class="card" id="dashboard">
-<h2>Welcome to A.I.S DATA HUB!</h2>
-<p id="customer"></p>
-<p>You are successfully logged in.</p>
-<button id="logoutBtn">Logout</button>
-</div>
+  </div>
+</section>
+
+<section class="section">
+
+  <h2>Our Services</h2>
+
+  <p class="subtitle">
+    Everything you need in one digital platform.
+  </p>
+
+  <div class="services">
+
+    <div class="service">
+      <div class="emoji">📱</div>
+      <h3>Data</h3>
+      <p>Data subscriptions</p>
+    </div>
+
+    <div class="service">
+      <div class="emoji">📞</div>
+      <h3>Airtime</h3>
+      <p>Mobile recharge</p>
+    </div>
+
+    <div class="service">
+      <div class="emoji">⚡</div>
+      <h3>Electricity</h3>
+      <p>Bill payments</p>
+    </div>
+
+    <div class="service">
+      <div class="emoji">📺</div>
+      <h3>Cable TV</h3>
+      <p>TV subscriptions</p>
+    </div>
+
+  </div>
+
+</section>
+</main>
+
+<!-- REGISTRATION AND LOGIN -->
+
+<section id="authArea" class="auth-section">
+
+  <div class="auth-box">
+
+    <div id="registerForm">
+
+      <h2>Create Account</h2>
+      <p>Join A.I.S DATA HUB today.</p>
+
+      <input id="fullName"
+        type="text"
+        placeholder="Full Name"
+        autocomplete="name">
+
+      <input id="phone"
+        type="tel"
+        placeholder="Phone Number"
+        autocomplete="tel">
+
+      <input id="regEmail"
+        type="email"
+        placeholder="Gmail Address"
+        autocomplete="email">
+
+      <input id="regPassword"
+        type="password"
+        placeholder="Create Password"
+        autocomplete="new-password">
+
+      <button class="primary" id="registerBtn">
+        Register Now
+      </button>
+
+      <div class="switch">
+        Already have an account?
+        <a onclick="showAuth('login')">Login</a>
+      </div>
+
+    </div>
+
+    <div id="loginForm" class="hidden">
+
+      <h2>Customer Login</h2>
+      <p>Welcome back to A.I.S DATA HUB.</p>
+
+      <input id="loginEmail"
+        type="email"
+        placeholder="Gmail Address"
+        autocomplete="email">
+
+      <input id="loginPassword"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password">
+
+      <button class="primary" id="loginBtn">
+        Login to Account
+      </button>
+
+      <div class="switch">
+        New customer?
+        <a onclick="showAuth('register')">Register</a>
+      </div>
+
+    </div>
+
+    <p id="message"></p>
+
+    <div class="switch">
+      <a onclick="showHome()">Back to Home</a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+
+<section id="dashboard">
+
+  <div class="dashboard">
+
+    <div class="welcome">
+      <h2>Welcome to A.I.S DATA HUB!</h2>
+      <p id="customerName"></p>
+    </div>
+
+    <div class="dashboard-card">
+      <h3>My Account</h3>
+      <p id="customerEmail"></p>
+      <p id="customerPhone"></p>
+      <p id="customerUID"></p>
+    </div>
+
+    <div class="dashboard-card">
+
+      <h3>Available Services</h3>
+
+      <p style="color:#9db4ca;margin:12px 0;">
+        VTU services are coming soon.
+      </p>
+
+      <div class="dashboard-services">
+
+        <div class="service disabled-service">
+          <div class="emoji">📱</div>
+          <h3>Buy Data</h3>
+          <p>Coming Soon</p>
+        </div>
+
+        <div class="service disabled-service">
+          <div class="emoji">📞</div>
+          <h3>Buy Airtime</h3>
+          <p>Coming Soon</p>
+        </div>
+
+        <div class="service disabled-service">
+          <div class="emoji">⚡</div>
+          <h3>Electricity</h3>
+          <p>Coming Soon</p>
+        </div>
+
+        <div class="service disabled-service">
+          <div class="emoji">📺</div>
+          <h3>Cable TV</h3>
+          <p>Coming Soon</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <button class="logout" id="logoutBtn">
+      Logout
+    </button>
+
+    <p id="dashboardMessage"></p>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 A.I.S DATA HUB. All Rights Reserved.
+</footer>
+
+<script>
+function showAuth(type) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("authArea").style.display = "block";
+
+  document.getElementById("registerForm").classList.toggle(
+    "hidden", type !== "register"
+  );
+
+  document.getElementById("loginForm").classList.toggle(
+    "hidden", type !== "login"
+  );
+
+  document.getElementById("message").textContent = "";
+
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById("home").style.display = "block";
+  document.getElementById("authArea").style.display = "none";
+  document.getElementById("dashboard").style.display = "none";
+  window.scrollTo(0, 0);
+}
+
+function showDashboard(user, profile = {}) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("authArea").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  document.getElementById("customerName").textContent =
+    "Customer: " + (profile.fullName || user.email || "Welcome");
+
+  document.getElementById("customerEmail").textContent =
+    "Email: " + (user.email || "Not available");
+
+  document.getElementById("customerPhone").textContent =
+    "Phone: " + (profile.phone || user.phoneNumber || "Not provided");
+
+  document.getElementById("customerUID").textContent =
+    "User ID: " + user.uid;
+
+  window.scrollTo(0, 0);
+}
+</script>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- signInWithPhoneNumber,
- RecaptchaVerifier,
- onAuthStateChanged,
- signOut
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
- getFirestore,
-doc,
-setDoc,
-getDoc
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyBbLFG9W9sLoGG34IoLxFd-9QfukYUIvg8",
- authDomain: "ais-data-sub.firebaseapp.com",
- projectId: "ais-data-sub",
- storageBucket: "ais-data-sub.firebasestorage.app",
- messagingSenderId: "331209327778",
- appId: "1:331209327778:web:8f0d15020a3067d1b743fb",
- measurementId: "G-4V4TFLTYWJ"
+  apiKey: "AIzaSyBbLFG9W9sLoGG34IoLxFd-9QfukYUIvg8",
+  authDomain: "ais-data-sub.firebaseapp.com",
+  projectId: "ais-data-sub",
+  storageBucket: "ais-data-sub.firebasestorage.app",
+  messagingSenderId: "331209327778",
+  appId: "1:331209327778:web:8f0d15020a3067d1b743fb",
+  measurementId: "G-4V4TFLTYWJ"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const $ = id => document.getElementById(id);
-let confirmationResult = null;
-let verifier = null;
+const message = document.getElementById("message");
 
-function showMessage(message, error = true) {
- $("message").style.color = error ? "red" : "green";
- $("message").textContent = message;
+function showError(error) {
+  message.textContent = error.message;
 }
 
-// Save customer profile
-async function saveProfile(user, name = "") {
- await setDoc(doc(db, "customers", user.uid), {
-   name: name || user.displayName || "",
-   email: user.email || "",
-   phone: user.phoneNumber || "",
-   uid: user.uid,
-   updatedAt: new Date().toISOString()
- }, {merge:true});
-}
+// REGISTER CUSTOMER
 
-// Email registration
-$("registerBtn").onclick = async () => {
- const name = $("name").value.trim();
- const email = $("email").value.trim();
- const password = $("password").value;
+document.getElementById("registerBtn").onclick = async () => {
 
- if (!name || !email || password.length < 6) {
-   showMessage("Enter your name, email and a password of at least 6 characters.");
-   return;
- }
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
 
- try {
-   const result = await createUserWithEmailAndPassword(auth,email,password);
-   await saveProfile(result.user,name);
-   showMessage("Account created successfully!",false);
- } catch(error) {
-   showMessage(error.message);
- }
+  if (!fullName || !phone || !email || !password) {
+    message.textContent = "Please complete all registration fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must contain at least 6 characters.";
+    return;
+  }
+
+  const btn = document.getElementById("registerBtn");
+  btn.disabled = true;
+  btn.textContent = "Creating Account...";
+
+  try {
+
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: fullName
+    });
+
+    await setDoc(doc(db, "customers", result.user.uid), {
+      uid: result.user.uid,
+      fullName: fullName,
+      phone: phone,
+      email: email,
+      createdAt: serverTimestamp()
+    });
+
+    showDashboard(result.user, {
+      fullName,
+      phone
+    });
+
+  } catch (error) {
+    showError(error);
+
+    if (auth.currentUser) {
+      await signOut(auth);
+    }
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Register Now";
+  }
 };
 
-// Email login
+// CUSTOMER LOGIN
 
-$("loginBtn").onclick = async () => {
- const email = $("email").value.trim();
- const password = $("password").value;
+document.getElementById("loginBtn").onclick = async () => {
 
- if (!email || !password) {
-   showMessage("Enter your email and password.");
-   return;
- }
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
- try {
-   const result = await signInWithEmailAndPassword(auth,email,password);
+  if (!email || !password) {
+    message.textContent = "Enter your Gmail and password.";
+    return;
+  }
 
-   const adminRef = doc(db, "admins", result.user.uid);
-   const adminSnap = await getDoc(adminRef);
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true;
+  btn.textContent = "Logging in...";
 
-   if (adminSnap.exists() && adminSnap.data().role === "admin") {
+  try {
 
-     document.getElementById("adminDashboard").style.display = "block";
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
 
-     showMessage("Welcome, Administrator!", false);
+    const profileSnap = await getDoc(
+      doc(db, "customers", result.user.uid)
+    );
 
-   } else {
+    const profile = profileSnap.exists()
+      ? profileSnap.data()
+      : {};
 
-     await saveProfile(result.user);
-     showMessage("Customer login successful!", false);
+    showDashboard(result.user, profile);
 
-   }
+  } catch (error) {
+    showError(error);
 
- } catch(error) {
-   showMessage(error.message);
- }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Login to Account";
+  }
 };
 
- }
-};
+// MONITOR LOGIN
 
-// Create reCAPTCHA verifier
-async function getVerifier() {
- if (!verifier) {
-   verifier = new RecaptchaVerifier(auth,"recaptcha-container",{
-     size:"normal"
-   });
- }
- return verifier;
-}
-
-// Send phone OTP
-$("sendCodeBtn").onclick = async () => {
- const phone = $("phone").value.trim();
-
- if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-   showMessage("Enter your phone number with country code, e.g. +2348012345678.");
-   return;
- }
-
- try {
-   const appVerifier = await getVerifier();
-   confirmationResult = await signInWithPhoneNumber(auth,phone,appVerifier);
-   showMessage("OTP sent! Check your phone.",false);
- } catch(error) {
-   showMessage(error.message);
-   if(verifier) {
-     verifier.clear();
-     verifier = null;
-   }
- }
-};
-
-// Verify OTP
-$("verifyBtn").onclick = async () => {
- const code = $("otp").value.trim();
-
- if(!confirmationResult || !code) {
-   showMessage("Request an OTP and enter the verification code.");
-   return;
- }
-
- try {
-   const result = await confirmationResult.confirm(code);
-   await saveProfile(result.user);
-   confirmationResult = null;
-   showMessage("Phone verified successfully!",false);
- } catch(error) {
-   showMessage(error.message);
- }
-};
-
-// Monitor login and identify Admin or Customer
 onAuthStateChanged(auth, async user => {
+
   if (user) {
-    $("authBox").style.display = "none";
 
     try {
-      const adminRef = doc(db, "admins", user.uid);
-      const adminSnap = await getDoc(adminRef);
+      const profileSnap = await getDoc(
+        doc(db, "customers", user.uid)
+      );
 
-      if (adminSnap.exists() && adminSnap.data().role === "admin") {
-        $("dashboard").style.display = "none";
-        $("adminDashboard").style.display = "block";
-        showMessage("Welcome, Administrator!", false);
-      } else {
-        $("adminDashboard").style.display = "none";
-        $("dashboard").style.display = "block";
-        $("customer").textContent =
-          "Customer: " + (user.email || user.phoneNumber || user.uid);
-      }
+      const profile = profileSnap.exists()
+        ? profileSnap.data()
+        : {};
+
+      showDashboard(user, profile);
+
     } catch (error) {
-      $("dashboard").style.display = "none";
-      $("adminDashboard").style.display = "none";
-      showMessage("Account verification failed. Please try again.");
-      console.error(error);
+      document.getElementById("dashboardMessage").textContent =
+        "Account loaded, but profile could not be retrieved: " +
+        error.message;
     }
 
   } else {
-    $("authBox").style.display = "block";
-    $("dashboard").style.display = "none";
-    $("adminDashboard").style.display = "none";
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("home").style.display = "block";
   }
-});
- }
+
 });
 
-// Logout
-$("logoutBtn").onclick = async () => {
- try {
-   await signOut(auth);
- } catch(error) {
-   showMessage(error.message);
- }
-};
-window.logoutAdmin = async () => {
+// LOGOUT
+
+document.getElementById("logoutBtn").onclick = async () => {
+
   try {
     await signOut(auth);
-    window.location.reload();
+    showHome();
+
   } catch (error) {
-    showMessage(error.message);
+    document.getElementById("dashboardMessage").textContent =
+      error.message;
   }
+
 };
+
 </script>
-  <!-- A.I.S DATA HUB ADMIN DASHBOARD -->
-<section id="adminDashboard" style="display:none; padding:20px; background:#071629; color:white; min-height:100vh;">
 
-  <h1>A.I.S DATA HUB</h1>
-  <h2>Admin Dashboard</h2>
-  <p>Welcome, Administrator!</p>
-
-  <div style="display:grid; gap:15px; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
-
-    <div style="background:#12345a;padding:20px;border-radius:12px;">
-      <h3>Customers</h3>
-      <p id="customerCount">0</p>
-    </div>
-
-    <div style="background:#12345a;padding:20px;border-radius:12px;">
-      <h3>Data Transactions</h3>
-      <p id="dataCount">0</p>
-    </div>
-
-    <div style="background:#12345a;padding:20px;border-radius:12px;">
-      <h3>Airtime Transactions</h3>
-      <p id="airtimeCount">0</p>
-    </div>
-
-  </div>
-
-  <button onclick="logoutAdmin()" style="padding:12px;margin-top:20px;">
-    Admin Logout
-  </button>
-
-</section>
 </body>
 </html>
