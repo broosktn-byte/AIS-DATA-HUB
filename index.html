@@ -4,162 +4,257 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A.I.S DATA HUB</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#071b35;
+  color:white;
+  text-align:center;
 }
-
-body {
-  background: #f3f6fb;
-  color: #17233b;
+header{
+  padding:25px 10px;
+  background:#061226;
+  border-bottom:2px solid #00c897;
 }
-
-header {
-  background: #063b82;
-  color: white;
-  padding: 25px 18px;
+h1{color:#00d5a0}
+.card{
+  background:white;
+  color:#17243a;
+  width:90%;
+  max-width:420px;
+  margin:30px auto;
+  padding:25px;
+  border-radius:14px;
 }
-
-header h2 {
-  font-size: 25px;
+input{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:7px;
 }
-
-header p {
-  margin-top: 8px;
-  color: #dceaff;
+button{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:0;
+  border-radius:7px;
+  background:#009d75;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.wallet {
-  background: white;
-  margin: 20px;
-  padding: 22px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0001;
-}
-
-.wallet p {
-  color: #68758a;
-}
-
-.wallet h1 {
-  margin: 12px 0;
-  color: #063b82;
-}
-
-button {
-  border: none;
-  border-radius: 8px;
-  padding: 12px 18px;
-  background: #0878e8;
-  color: white;
-  font-weight: bold;
-}
-
-.section {
-  padding: 10px 20px;
-}
-
-.services {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 15px;
-}
-
-.service {
-  background: white;
-  padding: 22px 10px;
-  text-align: center;
-  border-radius: 13px;
-  box-shadow: 0 2px 8px #0001;
-  cursor: pointer;
-}
-
-.service span {
-  font-size: 32px;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.service strong {
-  font-size: 15px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #68758a;
-}
+button.secondary{background:#12365b}
+#message{color:#d00000;overflow-wrap:anywhere}
+#dashboard{display:none}
+small{color:#555}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h2>A. I. S DATA HUB</h2>
-  <p>Fast, Reliable and Affordable VTU Services</p>
+<h1>A.I.S DATA HUB</h1>
+<p>Fast, Reliable and Affordable Data Services</p>
 </header>
 
-<div class="wallet">
-  <p>My Wallet Balance</p>
-  <h1>₦0.00</h1>
-  <button onclick="alert('Wallet funding will be activated soon!')">
-    Fund Wallet
-  </button>
+<div class="card" id="authBox">
+<h2>Customer Registration</h2>
+
+<input id="name" placeholder="Full Name">
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password (minimum 6 characters)">
+
+<button id="registerBtn">Create Account</button>
+<button id="loginBtn" class="secondary">Login with Email</button>
+
+<hr>
+<h3>Phone Number Login</h3>
+<input id="phone" type="tel" placeholder="+2348012345678">
+<div id="recaptcha-container"></div>
+<button id="sendCodeBtn">Send OTP Code</button>
+
+<input id="otp" placeholder="Enter SMS verification code">
+<button id="verifyBtn">Verify OTP and Login</button>
+
+<p id="message"></p>
 </div>
 
-<div class="section">
-  <h3>Our Services</h3>
-
-  <div class="services">
-
-    <div class="service" onclick="buy('Airtime')">
-      <span>📱</span>
-      <strong>Buy Airtime</strong>
-    </div>
-
-    <div class="service" onclick="buy('Data Bundle')">
-      <span>🌐</span>
-      <strong>Buy Data</strong>
-    </div>
-
-    <div class="service" onclick="buy('Electricity')">
-      <span>💡</span>
-      <strong>Electricity</strong>
-    </div>
-
-    <div class="service" onclick="buy('Cable TV')">
-      <span>📺</span>
-      <strong>Cable TV</strong>
-    </div>
-
-    <div class="service" onclick="buy('Education')">
-      <span>🎓</span>
-      <strong>Education</strong>
-    </div>
-
-    <div class="service" onclick="buy('Exam PIN')">
-      <span>📝</span>
-      <strong>Exam PIN</strong>
-    </div>
-
-  </div>
+<div class="card" id="dashboard">
+<h2>Welcome to A.I.S DATA HUB!</h2>
+<p id="customer"></p>
+<p>You are successfully logged in.</p>
+<button id="logoutBtn">Logout</button>
 </div>
 
-<footer>
-  <p>© 2026 A. I. S DATA HUB</p>
-  <p>All Rights Reserved</p>
-</footer>
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-<script>
-function buy(service) {
-  alert(service + ' service selected. Coming soon!');
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signInWithPhoneNumber,
+ RecaptchaVerifier,
+ onAuthStateChanged,
+ signOut
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBbLFG9W9sLoGG34IoLxFd-9QfukYUIvg8",
+ authDomain: "ais-data-sub.firebaseapp.com",
+ projectId: "ais-data-sub",
+ storageBucket: "ais-data-sub.firebasestorage.app",
+ messagingSenderId: "331209327778",
+ appId: "1:331209327778:web:8f0d15020a3067d1b743fb",
+ measurementId: "G-4V4TFLTYWJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+let confirmationResult = null;
+let verifier = null;
+
+function showMessage(message, error = true) {
+ $("message").style.color = error ? "red" : "green";
+ $("message").textContent = message;
 }
-</script>
 
+// Save customer profile
+async function saveProfile(user, name = "") {
+ await setDoc(doc(db, "customers", user.uid), {
+   name: name || user.displayName || "",
+   email: user.email || "",
+   phone: user.phoneNumber || "",
+   uid: user.uid,
+   updatedAt: new Date().toISOString()
+ }, {merge:true});
+}
+
+// Email registration
+$("registerBtn").onclick = async () => {
+ const name = $("name").value.trim();
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if (!name || !email || password.length < 6) {
+   showMessage("Enter your name, email and a password of at least 6 characters.");
+   return;
+ }
+
+ try {
+   const result = await createUserWithEmailAndPassword(auth,email,password);
+   await saveProfile(result.user,name);
+   showMessage("Account created successfully!",false);
+ } catch(error) {
+   showMessage(error.message);
+ }
+};
+
+// Email login
+$("loginBtn").onclick = async () => {
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if (!email || !password) {
+   showMessage("Enter your email and password.");
+   return;
+ }
+
+ try {
+   const result = await signInWithEmailAndPassword(auth,email,password);
+   await saveProfile(result.user);
+   showMessage("Login successful!",false);
+ } catch(error) {
+   showMessage(error.message);
+ }
+};
+
+// Create reCAPTCHA verifier
+async function getVerifier() {
+ if (!verifier) {
+   verifier = new RecaptchaVerifier(auth,"recaptcha-container",{
+     size:"normal"
+   });
+ }
+ return verifier;
+}
+
+// Send phone OTP
+$("sendCodeBtn").onclick = async () => {
+ const phone = $("phone").value.trim();
+
+ if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+   showMessage("Enter your phone number with country code, e.g. +2348012345678.");
+   return;
+ }
+
+ try {
+   const appVerifier = await getVerifier();
+   confirmationResult = await signInWithPhoneNumber(auth,phone,appVerifier);
+   showMessage("OTP sent! Check your phone.",false);
+ } catch(error) {
+   showMessage(error.message);
+   if(verifier) {
+     verifier.clear();
+     verifier = null;
+   }
+ }
+};
+
+// Verify OTP
+$("verifyBtn").onclick = async () => {
+ const code = $("otp").value.trim();
+
+ if(!confirmationResult || !code) {
+   showMessage("Request an OTP and enter the verification code.");
+   return;
+ }
+
+ try {
+   const result = await confirmationResult.confirm(code);
+   await saveProfile(result.user);
+   confirmationResult = null;
+   showMessage("Phone verified successfully!",false);
+ } catch(error) {
+   showMessage(error.message);
+ }
+};
+
+// Monitor login
+onAuthStateChanged(auth,user => {
+ if(user) {
+   $("authBox").style.display = "none";
+   $("dashboard").style.display = "block";
+   $("customer").textContent =
+     "Customer: " + (user.email || user.phoneNumber || user.uid);
+ } else {
+   $("authBox").style.display = "block";
+   $("dashboard").style.display = "none";
+ }
+});
+
+// Logout
+$("logoutBtn").onclick = async () => {
+ try {
+   await signOut(auth);
+ } catch(error) {
+   showMessage(error.message);
+ }
+};
+</script>
 </body>
 </html>
