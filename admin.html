@@ -1,1 +1,151 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.I.S DATA HUB - Admin</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071629;
+  color: white;
+  padding: 20px;
+}
+.container {
+  max-width: 420px;
+  margin: 50px auto;
+  background: #12345a;
+  padding: 25px;
+  border-radius: 15px;
+}
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: none;
+}
+button {
+  background: #00aaff;
+  color: white;
+  font-weight: bold;
+}
+#adminDashboard { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+<h2>A.I.S DATA HUB</h2>
+<h3>Administrator Login</h3>
+<input id="email" type="email" placeholder="Admin Gmail">
+<input id="password" type="password" placeholder="Admin Password">
+<button id="loginBtn">Login as Admin</button>
+<p id="message"></p>
+</div>
+
+<div id="adminDashboard">
+<h1>A.I.S DATA HUB</h1>
+<h2>Admin Dashboard</h2>
+<p>Welcome, Administrator!</p>
+<h3>Customer Management</h3>
+<p id="customerCount">Customer count: Not loaded</p>
+<button id="logoutBtn">Admin Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ collection,
+ getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// IMPORTANT: Insert the SAME firebaseConfig from your existing index.html.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const message = document.getElementById("message");
+
+async function checkAdmin(user) {
+  const adminRef = doc(db, "admins", user.uid);
+  const adminSnap = await getDoc(adminRef);
+
+  if (adminSnap.exists() && adminSnap.data().role === "admin") {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+
+    try {
+      const customers = await getDocs(collection(db, "customers"));
+      document.getElementById("customerCount").textContent =
+        "Customer count: " + customers.size;
+    } catch (error) {
+      document.getElementById("customerCount").textContent =
+        "Customer count unavailable";
+    }
+  } else {
+    await signOut(auth);
+    message.textContent = "Access denied. Admin account only.";
+  }
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message.textContent = "Enter your Admin Gmail and password.";
+    return;
+  }
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    await checkAdmin(result.user);
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    try {
+      await checkAdmin(user);
+    } catch (error) {
+      message.textContent = "Admin verification failed.";
+      console.error(error);
+    }
+  }
+});
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+  window.location.reload();
+};
+</script>
+</body>
+</html>
