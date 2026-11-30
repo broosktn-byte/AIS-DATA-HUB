@@ -275,7 +275,14 @@ $("logoutBtn").onclick = async () => {
    showMessage(error.message);
  }
 };
-
+window.logoutAdmin = async () => {
+  try {
+    await signOut(auth);
+    window.location.reload();
+  } catch (error) {
+    showMessage(error.message);
+  }
+};
 </script>
   <!-- A.I.S DATA HUB ADMIN DASHBOARD -->
 <section id="adminDashboard" style="display:none; padding:20px; background:#071629; color:white; min-height:100vh;">
