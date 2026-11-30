@@ -112,10 +112,11 @@ async function checkAdmin(user) {
   } else {
     await signOut(auth);
     message.textContent = "Access denied. Admin account only.";
-  }
-}
 
-document.getElementById("loginBtn").onclick = async () => {
+
+const loginButton = document.getElementById("loginBtn");
+
+loginButton.onclick = async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -124,12 +125,28 @@ document.getElementById("loginBtn").onclick = async () => {
     return;
   }
 
+  loginButton.disabled = true;
+  loginButton.textContent = "Logging in...";
+  message.textContent = "Please wait while we verify your account...";
+
   try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
     await checkAdmin(result.user);
+
   } catch (error) {
-    message.textContent = error.message;
+    message.textContent = "Login failed: " + error.message;
+
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Login as Admin";
   }
+};
+
 };
 
 onAuthStateChanged(auth, async user => {
