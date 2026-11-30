@@ -166,6 +166,7 @@ $("registerBtn").onclick = async () => {
 };
 
 // Email login
+
 $("loginBtn").onclick = async () => {
  const email = $("email").value.trim();
  const password = $("password").value;
@@ -177,10 +178,28 @@ $("loginBtn").onclick = async () => {
 
  try {
    const result = await signInWithEmailAndPassword(auth,email,password);
-   await saveProfile(result.user);
-   showMessage("Login successful!",false);
+
+   const adminRef = doc(db, "admins", result.user.uid);
+   const adminSnap = await getDoc(adminRef);
+
+   if (adminSnap.exists() && adminSnap.data().role === "admin") {
+
+     document.getElementById("adminDashboard").style.display = "block";
+
+     showMessage("Welcome, Administrator!", false);
+
+   } else {
+
+     await saveProfile(result.user);
+     showMessage("Customer login successful!", false);
+
+   }
+
  } catch(error) {
    showMessage(error.message);
+ }
+};
+
  }
 };
 
