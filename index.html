@@ -254,16 +254,38 @@ $("verifyBtn").onclick = async () => {
  }
 };
 
-// Monitor login
-onAuthStateChanged(auth,user => {
- if(user) {
-   $("authBox").style.display = "none";
-   $("dashboard").style.display = "block";
-   $("customer").textContent =
-     "Customer: " + (user.email || user.phoneNumber || user.uid);
- } else {
-   $("authBox").style.display = "block";
-   $("dashboard").style.display = "none";
+// Monitor login and identify Admin or Customer
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    $("authBox").style.display = "none";
+
+    try {
+      const adminRef = doc(db, "admins", user.uid);
+      const adminSnap = await getDoc(adminRef);
+
+      if (adminSnap.exists() && adminSnap.data().role === "admin") {
+        $("dashboard").style.display = "none";
+        $("adminDashboard").style.display = "block";
+        showMessage("Welcome, Administrator!", false);
+      } else {
+        $("adminDashboard").style.display = "none";
+        $("dashboard").style.display = "block";
+        $("customer").textContent =
+          "Customer: " + (user.email || user.phoneNumber || user.uid);
+      }
+    } catch (error) {
+      $("dashboard").style.display = "none";
+      $("adminDashboard").style.display = "none";
+      showMessage("Account verification failed. Please try again.");
+      console.error(error);
+    }
+
+  } else {
+    $("authBox").style.display = "block";
+    $("dashboard").style.display = "none";
+    $("adminDashboard").style.display = "none";
+  }
+});
  }
 });
 
