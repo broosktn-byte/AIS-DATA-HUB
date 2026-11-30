@@ -1,4 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.I.S DATA HUB - Admin</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #071629;
+  color: white;
+}
+
+.container {
+  max-width: 450px;
+  margin: 60px auto;
+  background: #10243e;
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0008;
+}
+
+h1 {
+  text-align: center;
+  color: #00d4ff;
+  font-size: 25px;
+}
+
+h2 {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #34516f;
+  border-radius: 8px;
+  background: #071629;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #00aaff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#adminDashboard {
+  display: none;
+}
+
+.dashboard-card {
+  background: #071629;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+#message {
+  text-align: center;
+  color: #00d4ff;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>A.I.S DATA HUB</h1>
+<p style="text-align:center;">ADMINISTRATION PORTAL</p>
+
+<div id="loginBox">
+
+<h2>Admin Login</h2>
+
+<input
+  type="email"
+  id="email"
+  placeholder="Admin Gmail"
+  autocomplete="username"
+>
+
+<input
+  type="password"
+  id="password"
+  placeholder="Admin Password"
+  autocomplete="current-password"
+>
+
+<button id="loginBtn">Login as Admin</button>
+
+</div>
+
+<div id="adminDashboard">
+
+<h2>Admin Dashboard</h2>
+
+<div class="dashboard-card">
+  <h3>Welcome, Administrator!</h3>
+  <p id="customerCount">Loading customers...</p>
+</div>
+
+<button id="logoutBtn">Logout</button>
+
+</div>
+
+<p id="message"></p>
+
+</div>
+
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
@@ -17,7 +151,6 @@ import {
   getDocs
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBbLFG9W9sLoGG34IoLxFd-9QfukYUIvg8",
   authDomain: "ais-data-sub.firebaseapp.com",
@@ -28,7 +161,6 @@ const firebaseConfig = {
   measurementId: "G-4V4TFLTYWJ"
 };
 
-// Start Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -36,12 +168,15 @@ const db = getFirestore(app);
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginBtn");
 
-// Verify Admin account
 async function checkAdmin(user) {
+
   const adminRef = doc(db, "admins", user.uid);
   const adminSnap = await getDoc(adminRef);
 
-  if (adminSnap.exists() && adminSnap.data().role === "admin") {
+  if (
+    adminSnap.exists() &&
+    adminSnap.data().role === "admin"
+  ) {
 
     document.getElementById("loginBox").style.display = "none";
     document.getElementById("adminDashboard").style.display = "block";
@@ -49,18 +184,20 @@ async function checkAdmin(user) {
     message.textContent = "Welcome, Administrator!";
 
     try {
-      const customers = await getDocs(collection(db, "customers"));
+      const customers = await getDocs(
+        collection(db, "customers")
+      );
 
       document.getElementById("customerCount").textContent =
         "Customer count: " + customers.size;
 
     } catch (error) {
       document.getElementById("customerCount").textContent =
-        "Customer count unavailable";
-      console.error(error);
+        "Customer count unavailable: " + error.message;
     }
 
   } else {
+
     document.getElementById("adminDashboard").style.display = "none";
     document.getElementById("loginBox").style.display = "block";
 
@@ -70,7 +207,6 @@ async function checkAdmin(user) {
   }
 }
 
-// Admin Login button
 loginButton.onclick = async () => {
 
   const email = document.getElementById("email").value.trim();
@@ -83,50 +219,59 @@ loginButton.onclick = async () => {
 
   loginButton.disabled = true;
   loginButton.textContent = "Logging in...";
-  message.textContent = "Checking your Admin account. Please wait...";
+  message.textContent = "Checking your Admin account...";
 
   try {
+
     await signInWithEmailAndPassword(auth, email, password);
 
   } catch (error) {
+
     message.textContent = "Login failed: " + error.message;
 
   } finally {
+
     loginButton.disabled = false;
     loginButton.textContent = "Login as Admin";
   }
 };
 
-// Monitor login and verify Admin
 onAuthStateChanged(auth, async user => {
 
   if (user) {
+
     try {
       await checkAdmin(user);
 
     } catch (error) {
+
       document.getElementById("adminDashboard").style.display = "none";
       document.getElementById("loginBox").style.display = "block";
 
-      message.textContent = "Admin verification failed: " + error.message;
-
+      message.textContent = "Verification failed: " + error.message;
       console.error(error);
     }
 
   } else {
+
     document.getElementById("adminDashboard").style.display = "none";
     document.getElementById("loginBox").style.display = "block";
+    message.textContent = "";
   }
 });
 
-// Admin Logout
 document.getElementById("logoutBtn").onclick = async () => {
+
   try {
     await signOut(auth);
-    window.location.reload();
+    message.textContent = "Logged out successfully.";
 
   } catch (error) {
     message.textContent = error.message;
   }
 };
+
 </script>
+
+</body>
+</html>
