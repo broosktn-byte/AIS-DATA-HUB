@@ -256,6 +256,38 @@ $("logoutBtn").onclick = async () => {
    showMessage(error.message);
  }
 };
+
 </script>
+  <!-- A.I.S DATA HUB ADMIN DASHBOARD -->
+<section id="adminDashboard" style="display:none; padding:20px; background:#071629; color:white; min-height:100vh;">
+
+  <h1>A.I.S DATA HUB</h1>
+  <h2>Admin Dashboard</h2>
+  <p>Welcome, Administrator!</p>
+
+  <div style="display:grid; gap:15px; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+
+    <div style="background:#12345a;padding:20px;border-radius:12px;">
+      <h3>Customers</h3>
+      <p id="customerCount">0</p>
+    </div>
+
+    <div style="background:#12345a;padding:20px;border-radius:12px;">
+      <h3>Data Transactions</h3>
+      <p id="dataCount">0</p>
+    </div>
+
+    <div style="background:#12345a;padding:20px;border-radius:12px;">
+      <h3>Airtime Transactions</h3>
+      <p id="airtimeCount">0</p>
+    </div>
+
+  </div>
+
+  <button onclick="logoutAdmin()" style="padding:12px;margin-top:20px;">
+    Admin Logout
+  </button>
+
+</section>
 </body>
 </html>
