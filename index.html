@@ -767,5 +767,67 @@ document.getElementById("logoutBtn").onclick = async () => {
 
 </script>
 
+<script>
+const DATA_API = "https://ais-data-api.broosktn.workers.dev";
+
+const networkSelect = document.getElementById("dataNetwork");
+const planSelect = document.getElementById("dataPlan");
+const phoneInput = document.getElementById("dataPhone");
+const loadButton = document.getElementById("loadDataPlans");
+const buyButton = document.getElementById("buyDataBtn");
+const dataMessage = document.getElementById("dataMessage");
+
+loadButton.addEventListener("click", async () => {
+  const serviceId = networkSelect.value;
+
+  if (!serviceId) {
+    dataMessage.textContent = "Please select a network first.";
+    return;
+  }
+
+  loadButton.disabled = true;
+  dataMessage.textContent = "Loading data plans...";
+
+  try {
+    const response = await fetch(
+      DATA_API + "/fetch-data-plans?service_id=" + serviceId
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.status ||
+        !result.data || !result.data.data_plans) {
+      throw new Error(result.message || "Could not load plans.");
+    }
+
+    planSelect.innerHTML =
+      '<option value="">Choose Data Plan</option>';
+
+    result.data.data_plans.forEach(plan => {
+      const option = document.createElement("option");
+      option.value = JSON.stringify({
+        code: plan.code,
+        price: plan.price,
+        serviceId: serviceId
+      });
+      option.textContent = plan.name + " - ₦" + plan.price;
+      planSelect.appendChild(option);
+    });
+
+    dataMessage.textContent = "Data plans loaded successfully.";
+
+  } catch (error) {
+    dataMessage.textContent = error.message;
+  } finally {
+    loadButton.disabled = false;
+  }
+});
+
+buyButton.addEventListener("click", () => {
+  dataMessage.textContent =
+    "Data plans are connected. Secure customer purchase protection is the next step.";
+});
+</script>
+
 </body>
 </html>
