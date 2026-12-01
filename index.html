@@ -473,36 +473,46 @@ footer {
       <h3>Available Services</h3>
 
       <p style="color:#9db4ca;margin:12px 0;">
-        VTU services are coming soon.
-      </p>
+        
+<div class="dashboard-services">
 
-      <div class="dashboard-services">
+  <div class="service" style="grid-column:1/-1;">
+    <div class="emoji">📱</div>
+    <h3>Buy Data</h3>
+    <p>Select your network, data plan and phone number.</p>
 
-        <div class="service disabled-service">
-          <div class="emoji">📱</div>
-          <h3>Buy Data</h3>
-          <p>Coming Soon</p>
-        </div>
+    <label for="dataNetwork">Select Network</label>
+    <select id="dataNetwork">
+      <option value="">Choose Network</option>
+      <option value="87">MTN</option>
+      <option value="159">Airtel</option>
+      <option value="157">Glo</option>
+      <option value="321">9mobile</option>
+    </select>
 
-        <div class="service disabled-service">
-          <div class="emoji">📞</div>
-          <h3>Buy Airtime</h3>
-          <p>Coming Soon</p>
-        </div>
+    <label for="dataPlan">Select Data Plan</label>
+    <select id="dataPlan">
+      <option value="">Choose a network first</option>
+    </select>
 
-        <div class="service disabled-service">
-          <div class="emoji">⚡</div>
-          <h3>Electricity</h3>
-          <p>Coming Soon</p>
-        </div>
+    <label for="dataPhone">Phone Number</label>
+    <input id="dataPhone" type="tel"
+      placeholder="Enter phone number">
 
-        <div class="service disabled-service">
-          <div class="emoji">📺</div>
-          <h3>Cable TV</h3>
-          <p>Coming Soon</p>
-        </div>
+    <button type="button" id="loadDataPlans">
+      Load Data Plans
+    </button>
 
-      </div>
+    <button type="button" id="buyDataBtn">
+      Buy Data
+    </button>
+
+    <p id="dataMessage"></p>
+  </div>
+
+</div>
+
+      </div><
 
     </div>
 
